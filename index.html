@@ -107,13 +107,16 @@ Number(localStorage.getItem("totalWins")) || 0;
 let bestScore =
 Number(localStorage.getItem("bestScore")) || 0;
 
+document.getElementById("best").textContent =
+bestScore;
+
 document.getElementById("games").textContent =
 totalGames;
 
 updateWinRate();
 
 updateTitle(bestScore);
-
+    
 function updateWinRate(){
 
     let rate = 0;
