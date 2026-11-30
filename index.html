@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 
+
+
 <br><br>
 
 <button onclick="resetHighScore()">
@@ -72,6 +74,8 @@ button:hover{
 
 <p>🏅 称号：<span id="title">🐣 見習い</span></p>
 
+<p>💀 ???：<span id="badTitle">なし</span></p>
+
 <p>🎮 プレイ回数：<span id="games">0</span></p>
 
 <p>📊 勝率：<span id="winRate">0</span>%</p>
@@ -88,15 +92,12 @@ button:hover{
 
 <div id="message"></div>
 
-let bestScore =
-Number(localStorage.getItem("bestScore")) || 0;
-
-document.getElementById("best").textContent =
-bestScore;
 
 <script>
 
 let score = 0;
+
+let loseStreak = 0;
 
 let totalGames =
 Number(localStorage.getItem("totalGames")) || 0;
@@ -116,7 +117,7 @@ totalGames;
 updateWinRate();
 
 updateTitle(bestScore);
-    
+
 function updateWinRate(){
 
     let rate = 0;
@@ -169,7 +170,21 @@ function updateTitle(score){
 
     document.getElementById("title").textContent =
     title;
+
+function updateBadTitle(streak){
+
+    let title = "???";
+
+    if(streak >= 10){
+        title = "☠️ The strongest unlucker";
+    }
+
+    document.getElementById("badTitle").textContent =
+    title;
 }
+    
+}
+
 
 function play(choice){
 
@@ -215,21 +230,22 @@ updateWinRate();
             btn.classList.remove("correct");
         },300);
 
-        if(score > bestScore){
+       if(score > bestScore){
 
-            bestScore = score;
+    bestScore = score;
 
-            localStorage.setItem(
-                "bestScore",
-                bestScore
-            );
+    localStorage.setItem(
+        "bestScore",
+        String(bestScore)
+    );
 
-            document.getElementById("best").textContent =
-            bestScore;
+    document.getElementById("best").textContent =
+    bestScore;
 
-            updateTitle(bestScore);
-        }
+    updateTitle(bestScore);
 
+    console.log("ハイスコア:", bestScore);
+}
         if(score >= 10){
 
             message.textContent =
