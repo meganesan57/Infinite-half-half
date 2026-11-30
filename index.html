@@ -88,6 +88,12 @@ button:hover{
 
 <div id="message"></div>
 
+let bestScore =
+Number(localStorage.getItem("bestScore")) || 0;
+
+document.getElementById("best").textContent =
+bestScore;
+
 <script>
 
 let score = 0;
@@ -247,7 +253,7 @@ document.getElementById("games")
 updateWinRate();
 
         message.textContent =
-        "💥 ゲームオーバー！" +
+        "💥 ゲームオーバー！：" +
         score;
 
         score = 0;
