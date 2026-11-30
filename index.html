@@ -62,8 +62,6 @@ button:hover{
 
 <body>
 
-
-
 <h1>🎯 2分の1チャレンジ</h1>
 
 <h2>10連続正解でクリア！</h2>
@@ -73,6 +71,10 @@ button:hover{
 <p>🏆 ハイスコア：<span id="best">0</span></p>
 
 <p>🏅 称号：<span id="title">🐣 見習い</span></p>
+
+<p>🎮 プレイ回数：<span id="games">0</span></p>
+
+<p>📊 勝率：<span id="winRate">0</span>%</p>
 
 <button id="leftBtn" onclick="play(0)">
 ⬅ 左
@@ -90,13 +92,35 @@ button:hover{
 
 let score = 0;
 
-let bestScore =
-localStorage.getItem("bestScore") || 0;
+let totalGames =
+Number(localStorage.getItem("totalGames")) || 0;
 
-document.getElementById("best").textContent =
-bestScore;
+let totalWins =
+Number(localStorage.getItem("totalWins")) || 0;
+
+let bestScore =
+Number(localStorage.getItem("bestScore")) || 0;
+
+document.getElementById("games").textContent =
+totalGames;
+
+updateWinRate();
 
 updateTitle(bestScore);
+
+function updateWinRate(){
+
+    let rate = 0;
+
+    if(totalGames > 0){
+        rate = Math.round(
+            (totalWins / totalGames) * 100
+        );
+    }
+
+    document.getElementById("winRate")
+    .textContent = rate;
+}
 
 function updateTitle(score){
 
@@ -148,6 +172,24 @@ function play(choice){
 
     if(choice === answer){
 
+        totalGames++;
+totalWins++;
+
+localStorage.setItem(
+    "totalGames",
+    totalGames
+);
+
+localStorage.setItem(
+    "totalWins",
+    totalWins
+);
+
+document.getElementById("games")
+.textContent = totalGames;
+
+updateWinRate();
+
         score++;
 
         document.getElementById("score").textContent =
@@ -192,6 +234,18 @@ function play(choice){
 
     }else{
 
+        totalGames++;
+
+localStorage.setItem(
+    "totalGames",
+    totalGames
+);
+
+document.getElementById("games")
+.textContent = totalGames;
+
+updateWinRate();
+
         message.textContent =
         "💥 ゲームオーバー！記録：" +
         score;
@@ -204,6 +258,15 @@ function play(choice){
 }
 
 function resetHighScore(){
+
+totalGames = 0;
+totalWins = 0;
+
+localStorage.setItem("totalGames", 0);
+localStorage.setItem("totalWins", 0);
+
+document.getElementById("games").textContent = 0;
+document.getElementById("winRate").textContent = 0;
 
     bestScore = 0;
 
